@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Resume Intelligence</title>
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#161a2e;--mu:#667;--bd:#e3e5f0;--ac:#5b4bff;--ac2:#00b8d9;--ok:#12a150;--wa:#e08a00;--bad:#e5384f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f1c;--card:#161933;--tx:#eceefc;--mu:#98a0c4;--bd:#272b4d;--ac:#8b7fff;--ac2:#35d0ee;--ok:#35d07f;--wa:#ffb02e;--bad:#ff6178}}
+:root[data-theme="dark"]{--bg:#0d0f1c;--card:#161933;--tx:#eceefc;--mu:#98a0c4;--bd:#272b4d;--ac:#8b7fff;--ac2:#35d0ee;--ok:#35d07f;--wa:#ffb02e;--bad:#ff6178}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:linear-gradient(120deg,#3a2cff,#00b8d9);color:#fff;padding:28px 20px 70px}
+.w{max-width:1280px;margin:0 auto;padding:0 16px}
+h1{margin:0;font-size:clamp(22px,4vw,34px)}.hero p{margin:6px 0 0;opacity:.9;max-width:720px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:0 6px 22px rgba(40,40,120,.08)}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:-48px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+h3{margin:0 0 8px;font-size:15px}
+textarea{width:100%;min-height:130px;border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
+.drop{border:2px dashed var(--ac);border-radius:12px;padding:26px 12px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop.on{background:rgba(91,75,255,.12)}.drop b{font-size:16px}.drop small{color:var(--mu);display:block}
+button{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.5}
+.chips span{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:1px 9px;margin:2px;font-size:12px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .2s}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:16px 0}
+.st{padding:12px 14px}.st b{font-size:26px;display:block}.st span{color:var(--mu);font-size:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input,.tools select{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:9px;padding:8px 10px;font:inherit}.tools input{flex:1;min-width:200px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:1100px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}th{font-size:12px;color:var(--mu);white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
+.bd{display:inline-block;padding:2px 9px;border-radius:12px;font-weight:700;font-size:12px;color:#fff;white-space:nowrap}
+.Original{background:var(--ok)}.Suspicious{background:var(--wa)}.Fake{background:var(--bad)}
+.sc{font-weight:800;font-size:16px}.mu{color:var(--mu);font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}.mb{max-width:680px;width:100%;max-height:90vh;overflow:auto}
+.warn{background:rgba(229,56,79,.12);border:1px solid var(--bad);padding:8px 12px;border-radius:10px;margin:8px 0}
+pre{white-space:pre-wrap;font:inherit;background:var(--bg);padding:10px;border-radius:10px}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}
+</style></head><body>
+<div class="hero"><div class="w"><h1>Apex Resume Intelligence</h1>
+<p>Upload hundreds or thousands of resumes (PDF, DOCX, TXT), paste a job description, and get authenticity verdicts, JD match scores, ATS scores and a searchable talent database. Everything is analysed privately in your browser.</p></div></div>
+<div class="w">
+<div class="grid">
+<div class="card"><h3>1 · Job description</h3>
+<textarea id="jd" placeholder="Paste the job description here…"></textarea>
+<div style="margin:8px 0"><button id="kw">Extract keywords &amp; re-score</button></div>
+<div class="chips" id="chips"><span class="mu">Keywords will appear here</span></div></div>
+<div class="card"><h3>2 · Upload resumes</h3>
+<div class="drop" id="drop"><b>Drop files or click to upload</b><small>PDF · DOCX · TXT — up to 1000+ files at once</small></div>
+<input type="file" id="fi" multiple accept=".pdf,.docx,.txt,.md,.rtf" hidden>
+<div class="bar"><i id="pb"></i></div><div class="mu" id="ps" style="margin-top:4px">Waiting for files…</div></div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="card"><div class="tools">
+<input id="q" placeholder="Search name, role, company, skill, education, email…">
+<select id="fv"><option value="">All verdicts</option><option>Original</option><option>Suspicious</option><option>Fake</option></select>
+<select id="fh"><option value="">All readiness</option><option>Hire Ready</option><option>Shortlist</option><option>Not Ready</option><option>Rejected</option></select>
+<select id="so"><option value="s">Sort: score</option><option value="a">Sort: ATS</option><option value="n">Sort: name</option></select>
+<button class="g" id="csv">Download CSV</button><button class="g" id="clr">Clear</button></div>
+<div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Current role</th><th>Company</th><th>Education</th><th>Skills</th><th>Verdict</th><th>Score</th><th>ATS</th><th>Status</th><th>Summary line</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="pg"><span class="mu" id="pi"></span><button class="g" id="pp">Prev</button><button class="g" id="pn">Next</button></div></div>
+<p class="mu" style="margin:16px 0 30px">Authenticity checks are heuristic risk signals (duplicates, copied JD text, missing/odd contact data, timeline conflicts). They cannot look up a resume online or verify employers — treat “Suspicious” and “Fake” as flags for human verification.</p>
+</div>
+<div class="modal" id="md"><div class="card mb" id="mbody"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOP=new Set('a an the and or of to in for with on at by from as is are be this that we you our will your have has it its they their who not but can all any more other into over such than also about able per etc must should including work working team role years year experience strong good new using use ability job looking join help make well'.split(' '));
+const SK=['python','java','javascript','typescript','react','angular','vue','node','sql','mysql','postgresql','mongodb','aws','azure','gcp','docker','kubernetes','git','linux','c++','c#','golang','php','ruby','swift','kotlin','html','css','excel','power bi','tableau','machine learning','deep learning','nlp','tensorflow','pytorch','spark','hadoop','scrum','agile','jira','sap','salesforce','seo','figma','photoshop','communication','leadership','sales','marketing','accounting','recruitment','devops','ci/cd','rest','api','django','flask','spring','selenium','testing','data analysis','project management','autocad','tally'];
+let R=[],KEYS=[],page=0,busy=false;
+try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+function has(low,k){const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('(^|[^a-z0-9])'+e+'($|[^a-z0-9])','i').test(low)}
+function jdKeys(t){const f={};(t.toLowerCase().match(/[a-z][a-z0-9+#.\/]{1,}/g)||[]).forEach(w=>{w=w.replace(/[.\/]+$/,'');if(w.length>2&&!STOP.has(w))f[w]=(f[w]||0)+1});
+const sk=SK.filter(s=>has(t.toLowerCase(),s));const top=Object.entries(f).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(w=>!sk.includes(w)).slice(0,Math.max(0,25-sk.length));return[...sk,...top]}
+function grams(t,n){const w=t.toLowerCase().match(/[a-z0-9]+/g)||[],s=new Set();for(let i=0;i+n<=w.length;i++)s.add(w.slice(i,i+n).join(' '));return s}
+function parse(text){const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean),low=text.toLowerCase();
+const em=(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[''])[0],ph=(text.match(/(\+?\d[\d\s().-]{8,}\d)/)||[''])[0];
+let name=lines.slice(0,6).find(l=>/^[A-Za-z][A-Za-z.'-]+(\s+[A-Za-z][A-Za-z.'-]*){1,3}$/.test(l)&&l.length<40&&!/resume|curriculum|vitae|profile|summary/i.test(l))||(em?em.split('@')[0].replace(/[._\d]+/g,' ').trim():'Unknown');
+const RL=/(engineer|developer|manager|analyst|designer|consultant|lead|architect|scientist|specialist|executive|officer|intern|administrator|director|accountant|recruiter|associate|programmer|tester)/i;
+const rl=lines.slice(0,25).find(l=>RL.test(l)&&l.length<80&&l!==name)||'';let role=rl,company='';
+const m=rl.match(/(?:\bat\b|@|,|\|| - )\s*([A-Z][\w&.\- ]{2,30})$/);if(m){company=m[1].trim();role=rl.slice(0,m.index).trim()}
+if(!company){const c=lines.find(l=>/\b(pvt|ltd|inc|llc|technologies|solutions|corp|systems|labs|consulting)\b/i.test(l)&&l.length<70);if(c)company=c.replace(/^.*?(?:at|@)\s+/i,'').slice(0,40)}
+const ed=(lines.find(l=>/(b\.?tech|\bb\.?e\b|m\.?tech|\bmba\b|b\.?sc|m\.?sc|bachelor|master|ph\.?d|diploma|\bbca\b|\bmca\b|b\.?com)/i.test(l)&&l.length<120)||'').slice(0,70);
+const skills=SK.filter(s=>has(low,s));
+const yrs=(text.match(/\d{4}/g)||[]).map(Number).filter(y=>y>1970&&y<2100);const first=yrs.length?Math.min(...yrs):0;
+const cl=Math.max(0,...[...low.matchAll(/(\d{1,2})\+?\s*(?:years|yrs)/g)].map(x=>+x[1]));
+const exp=cl||(first?Math.min(40,Math.max(0,2026-first)):0);
+return{name:name.slice(0,40),email:em,phone:ph,role:role.slice(0,60),company:company.slice(0,40),edu:ed,skills,exp,cl,first,maxy:yrs.length?Math.max(...yrs):0}}
+function score(r,jd){const t=r.text,low=t.toLowerCase(),w=(low.match(/[a-z0-9]+/g)||[]),p=r.p;
+const mk=KEYS.filter(k=>has(low,k)),miss=KEYS.filter(k=>!mk.includes(k));
+const kw=KEYS.length?Math.min(100,Math.round(mk.length/KEYS.length*125)):0;
+let a=0;[/experience|employment/,/education/,/skills/,/summary|objective|profile/,/projects|certif/].forEach((x,i)=>{if(x.test(low))a+=i<3?12:7});
+if(p.email)a+=8;if(p.phone)a+=7;const n=w.length;a+=n>=300&&n<=1400?15:n>=150?8:0;
+if(/[•\-\u2022*▪]\s/.test(t))a+=10;if((t.match(/\d+%|\$\s?\d|\d+\s?(?:k|lakh|crore|users|clients)/gi)||[]).length>=3)a+=10;if(/(19|20)\d\d/.test(t))a+=10;a=Math.min(100,a);
+let risk=0;const fl=[];const add=(v,m)=>{risk+=v;fl.push(m)};
+if(n<120)add(25,'Very little readable content (blank, scanned image, or placeholder)');
+if(!p.email&&!p.phone)add(25,'No email or phone number found');
+if(/mailinator|tempmail|10minutemail|guerrillamail|yopmail|trashmail/i.test(p.email))add(30,'Disposable email domain');
+if(/(\d)\1{6}/.test(p.phone.replace(/\D/g,'')))add(20,'Phone number has repeated digits');
+if(jd){const g=grams(t,5),j=grams(jd,5);let c=0;g.forEach(x=>{if(j.has(x))c++});if(g.size>20&&c/g.size>.25)add(35,'Large portions copied from the job description')}
+if(n>50){const f={};w.forEach(x=>{if(x.length>3&&!STOP.has(x))f[x]=(f[x]||0)+1});const mx=Math.max(0,...Object.values(f));if(mx/n>.06)add(20,'Keyword stuffing (one term dominates the text)')}
+const ls=t.split(/\n+/).map(s=>s.trim()).filter(s=>s.length>15);if(ls.length>8&&1-new Set(ls).size/ls.length>.25)add(20,'Many repeated lines');
+if(p.cl>=1&&p.first&&p.cl>2026-p.first+2)add(20,'Claimed experience exceeds the dates on the resume');
+if(p.maxy>2031)add(20,'Contains dates far in the future');
+if((low.match(/\b(expert|world-class|guru|ninja|rockstar|best in)\b/g)||[]).length>5)add(10,'Excessive superlatives');
+if(p.exp>35)add(10,'Unusually long career claim');
+const verdict=risk>=60?'Fake':risk>=25?'Suspicious':'Original';
+return{mk,miss,kw,ats:a,risk,fl,verdict}}
+function finish(r,jd){Object.assign(r,score(r,jd));r.final=Math.round(.6*r.kw+.4*r.ats)}
+function rescore(){const jd=$('jd').value;const ids={},hs={};R.forEach(r=>{finish(r,jd)});
+R.forEach(r=>{const h=r.text.toLowerCase().replace(/\W+/g,'');const e=r.p.email.toLowerCase();
+if(hs[h]!=null&&hs[h]!==r.id){r.fl.push('Exact duplicate of '+R[hs[h]].file);r.risk+=50}else hs[h]=r.id;
+if(e){if(ids[e]!=null&&ids[e]!==r.id&&hs[h]===r.id){r.fl.push('Same email as '+R[ids[e]].file+' with different content');r.risk+=35}else if(ids[e]==null)ids[e]=r.id}
+r.verdict=r.risk>=60?'Fake':r.risk>=25?'Suspicious':'Original';
+if(r.verdict==='Fake')r.fl.unshift('WARNING: this resume is likely FAKE');
+r.ready=r.verdict==='Fake'?'Rejected':r.verdict==='Original'&&r.final>=65?'Hire Ready':r.verdict==='Original'&&r.final>=45?'Shortlist':'Not Ready';
+const p=r.p;r.line=p.name+' — '+(p.role||'role not stated')+(p.company?' @ '+p.company:'')+'; '+p.exp+'y exp; matches '+r.mk.length+'/'+KEYS.length+' JD keywords; ATS '+r.ats+'.'});render()}
+async function readFile(f){const ext=f.name.split('.').pop().toLowerCase();
+if(ext==='pdf'){const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let s='';for(let i=1;i<=Math.min(d.numPages,8);i++){const c=await(await d.getPage(i)).getTextContent();c.items.forEach(x=>{s+=x.str+(x.hasEOL?'\n':' ')});s+='\n'}return s}
+if(ext==='docx'){return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+return await f.text()}
+async function ingest(files){if(busy)return;files=[...files];if(!files.length)return;busy=true;let done=0,bad=0,i=0;const t0=Date.now();
+const worker=async()=>{while(i<files.length){const f=files[i++];try{const text=(await readFile(f)).replace(/\r/g,'\n');const r={id:R.length,file:f.name,text,p:parse(text)};R.push(r)}catch(e){bad++}done++;$('pb').style.width=done/files.length*100+'%';$('ps').textContent='Parsed '+done+' / '+files.length+(bad?' ('+bad+' unreadable)':'');if(done%10===0)await new Promise(r=>setTimeout(r))}};
+R.forEach((r,k)=>r.id=k);await Promise.all([worker(),worker(),worker(),worker()]);
+R.forEach((r,k)=>r.id=k);rescore();$('ps').textContent='Done: '+(files.length-bad)+' analysed'+(bad?', '+bad+' unreadable':'')+' in '+Math.round((Date.now()-t0)/1000)+'s';busy=false}
+function view(){const q=$('q').value.toLowerCase().trim(),v=$('fv').value,h=$('fh').value,s=$('so').value;
+let a=R.filter(r=>(!v||r.verdict===v)&&(!h||r.ready===h)&&(!q||[r.p.name,r.p.role,r.p.company,r.p.edu,r.p.email,r.file,r.p.skills.join(' ')].join(' ').toLowerCase().includes(q)));
+a.sort(s==='n'?(x,y)=>x.p.name.localeCompare(y.p.name):s==='a'?(x,y)=>y.ats-x.ats:(x,y)=>y.final-x.final);return a}
+function render(){const n=R.length,av=n?Math.round(R.reduce((s,r)=>s+r.final,0)/n):0,c=k=>R.filter(r=>r.verdict===k).length;
+$('stats').innerHTML=[['Total resumes',n],['Average score',av+'%'],['Original',c('Original')],['Suspicious',c('Suspicious')],['Fake',c('Fake')],['Hire ready',R.filter(r=>r.ready==='Hire Ready').length],['Avg ATS',(n?Math.round(R.reduce((s,r)=>s+r.ats,0)/n):0)+'%']].map(x=>'<div class="card st"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+$('chips').innerHTML=KEYS.length?KEYS.map(k=>'<span>'+esc(k)+'</span>').join(''):'<span class="mu">Keywords will appear here</span>';
+const a=view(),P=50,pages=Math.max(1,Math.ceil(a.length/P));if(page>=pages)page=pages-1;
+$('tb').innerHTML=a.slice(page*P,page*P+P).map((r,i)=>{const p=r.p;return'<tr data-i="'+r.id+'"><td>'+(page*P+i+1)+'</td><td><b>'+esc(p.name)+'</b><div class="mu">'+esc(r.file)+'</div></td><td>'+esc(p.role||'—')+'</td><td>'+esc(p.company||'—')+'</td><td>'+esc(p.edu||'—')+'</td><td>'+esc(p.skills.slice(0,6).join(', ')||'—')+'</td><td><span class="bd '+r.verdict+'">'+r.verdict+'</span></td><td class="sc">'+r.final+'</td><td>'+r.ats+'</td><td>'+r.ready+'</td><td class="mu">'+esc(r.line)+'</td></tr>'}).join('')||'<tr><td colspan="11" class="mu">No resumes yet — upload files above.</td></tr>';
+$('pi').textContent=a.length+' results · page '+(page+1)+' of '+pages}
+function detail(id){const r=R[id],p=r.p;let h='<h3>'+esc(p.name)+' <span class="bd '+r.verdict+'">'+r.verdict+'</span></h3><div class="mu">'+esc(r.file)+' · '+esc(p.email||'no email')+' · '+esc(p.phone||'no phone')+'</div>';
+if(r.verdict==='Fake')h+='<div class="warn"><b>⚠ Warning: this resume appears to be FAKE.</b> Verify before proceeding.</div>';
+h+='<p><b>Score '+r.final+'%</b> · ATS '+r.ats+' · Risk '+Math.min(100,r.risk)+' · '+r.ready+'</p><p>'+esc(r.line)+'</p>';
+h+='<p><b>Flags:</b> '+(r.fl.length?'<br>'+r.fl.map(esc).join('<br>'):'none')+'</p><p><b>Matched:</b> '+(esc(r.mk.join(', '))||'none')+'</p><p><b>Missing:</b> '+(esc(r.miss.join(', '))||'none')+'</p>';
+h+='<div id="ai"></div><button id="aib">AI review</button> <button class="g" id="cl">Close</button>';$('mbody').innerHTML=h;$('md').classList.add('on');
+$('cl').onclick=()=>$('md').classList.remove('on');
+$('aib').onclick=async()=>{const el=$('ai');try{const s=typeof claude==='undefined'?null:await claude.use('sample');if(!s){el.textContent='AI review is only available when opened inside Claude.';return}el.innerHTML='<pre></pre>';const pr=el.firstChild;
+await s('You are a recruiter. Job description:\n'+$('jd').value.slice(0,3000)+'\n\nResume text:\n'+r.text.slice(0,6000)+'\n\nIn under 120 words: fit, strengths, concerns, and anything that looks fabricated.',{onText:({text})=>{pr.textContent=text}})}catch(e){el.textContent='AI review could not run.'}}}
+$('md').onclick=e=>{if(e.target.id==='md')$('md').classList.remove('on')};
+$('tb').onclick=e=>{const t=e.target.closest('tr');if(t&&t.dataset.i)detail(+t.dataset.i)};
+['q','fv','fh','so'].forEach(i=>$(i).oninput=()=>{page=0;render()});
+$('pp').onclick=()=>{page=Math.max(0,page-1);render()};$('pn').onclick=()=>{page++;render()};
+$('kw').onclick=()=>{KEYS=jdKeys($('jd').value);R.length?rescore():render()};
+$('jd').onchange=()=>$('kw').click();
+$('drop').onclick=()=>$('fi').click();$('fi').onchange=e=>{ingest(e.target.files);e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('on')};$('drop').ondragleave=()=>$('drop').classList.remove('on');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');if(!KEYS.length)KEYS=jdKeys($('jd').value);ingest(e.dataTransfer.files)};
+$('fi').addEventListener('click',()=>{if(!KEYS.length)KEYS=jdKeys($('jd').value)});
+$('clr').onclick=()=>{if(confirm('Clear all analysed resumes?')){R=[];$('pb').style.width=0;$('ps').textContent='Waiting for files…';render()}};
+$('csv').onclick=async()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+const rows=[['Name','Current role','Company','Education','Skills','Email','Phone','Experience yrs','Verdict','Score','ATS score','Status','Flags','Summary line','File']].concat(R.map(r=>[r.p.name,r.p.role,r.p.company,r.p.edu,r.p.skills.join('; '),r.p.email,r.p.phone,r.p.exp,r.verdict,r.final,r.ats,r.ready,r.fl.join(' | '),r.line,r.file]));
+const data=rows.map(x=>x.map(q).join(',')).join('\n');
+try{if(typeof claude==='undefined'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download='resume-analysis.csv';document.body.appendChild(a);a.click();a.remove();return}const d=await claude.use('downloads');if(!d){alert('Download is unavailable here.');return}await d.save({filename:'resume-analysis.csv',data})}catch(e){}};
+render();
+</script></body></html>
